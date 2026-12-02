@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Supplement Baku — IronMaxx və German Forge</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+:root{--bg:#080D18;--bg2:#101827;--card:#172338;--blue:#1677FF;--sky:#38BDF8;--body:#CBD5E1;--bd:#26364D}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{background:var(--bg);color:var(--body);font-family:Inter,sans-serif;overflow-x:hidden}
+h1,h2,h3,.hd{font-family:Oswald,sans-serif;color:#fff;letter-spacing:.02em}
+.btn{background:var(--blue);color:#fff;font-weight:600;border-radius:10px;padding:.65rem 1.1rem;box-shadow:0 0 18px rgba(22,119,255,.35);transition:.2s;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:.4rem}
+.btn:hover{background:#3b8bff;box-shadow:0 0 26px rgba(56,189,248,.5)}
+.wa,.btn.wa{background:#25D366;color:#fff;border:0;box-shadow:0 0 18px rgba(37,211,102,.35)}
+.wa:hover,.btn.wa:hover{background:#1EBE5D;color:#fff;box-shadow:0 0 26px rgba(37,211,102,.55)}
+.wa-float{width:58px;height:58px;border-radius:999px;display:flex;align-items:center;justify-content:center;background:#25D366;color:#fff;box-shadow:0 4px 18px rgba(37,211,102,.5);animation:waPulse 2.4s infinite;transition:background .2s}
+.wa-float:hover{background:#1EBE5D}
+@keyframes waPulse{0%{box-shadow:0 4px 18px rgba(37,211,102,.5),0 0 0 0 rgba(37,211,102,.55)}70%{box-shadow:0 4px 18px rgba(37,211,102,.5),0 0 0 16px rgba(37,211,102,0)}100%{box-shadow:0 4px 18px rgba(37,211,102,.5),0 0 0 0 rgba(37,211,102,0)}}
+@media(prefers-reduced-motion:reduce){.wa-float{animation:none}}
+.btn2{border:1px solid var(--bd);color:#fff;border-radius:10px;padding:.65rem 1.1rem;min-height:44px;display:inline-flex;align-items:center;justify-content:center;transition:.2s;background:transparent}
+.btn2:hover{border-color:var(--sky);box-shadow:0 0 14px rgba(56,189,248,.3)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;transition:.25s}
+.card:hover{border-color:var(--blue);transform:translateY(-3px);box-shadow:0 8px 28px rgba(22,119,255,.2)}
+.imgbox{height:150px;background:var(--bg2);border-radius:12px;display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:pointer;position:relative}
+@media(min-width:640px){.imgbox{height:180px}}
+.imgbox img{max-width:100%;max-height:100%;object-fit:contain;padding:6px}
+.ph{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;font-size:.75rem;padding:8px;color:var(--sky)}
+.chip{border:1px solid var(--bd);background:var(--bg2);color:var(--body);border-radius:999px;padding:.4rem .9rem;font-size:.85rem;min-height:38px;transition:.2s}
+.chip.on,.chip:hover{border-color:var(--blue);color:#fff;background:rgba(22,119,255,.25)}
+input,select,textarea{background:var(--bg2);border:1px solid var(--bd);border-radius:10px;color:#fff;padding:.6rem .8rem;width:100%;min-height:44px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--sky);box-shadow:0 0 0 3px rgba(56,189,248,.2)}
+.hero{background:radial-gradient(900px 400px at 80% 0,rgba(22,119,255,.45),transparent),linear-gradient(160deg,#080D18 30%,#0b2a5c 120%)}
+.modal{position:fixed;inset:0;background:rgba(4,8,16,.8);display:none;align-items:center;justify-content:center;padding:12px;z-index:60}
+.modal.open{display:flex}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(420px,100%);background:var(--bg2);border-left:1px solid var(--bd);transform:translateX(100%);transition:.3s;z-index:70;display:flex;flex-direction:column}
+.drawer.open{transform:none}
+.faq p{display:none}.faq.open p{display:block}.faq.open .ar{transform:rotate(180deg)}
+.toast{position:fixed;bottom:92px;left:50%;transform:translateX(-50%);background:var(--blue);color:#fff;padding:.7rem 1.2rem;border-radius:10px;z-index:90;display:none;box-shadow:0 0 24px rgba(22,119,255,.5);max-width:92%}
+</style>
+</head>
+<body>
+<!-- HEADER -->
+<div class="bg-[#101827] border-b border-[#26364D] text-xs py-1.5 px-3 flex flex-wrap justify-center gap-x-5 gap-y-1">
+  <span>📍 Gənclik metrosu, 5-ci çıxış</span><span>🕙 Hər gün 10:00–21:00</span>
+  <span id="status" class="font-semibold"></span>
+</div>
+<header class="sticky top-0 z-50 bg-[#080D18]/95 backdrop-blur border-b border-[#26364D]">
+  <div class="max-w-7xl mx-auto px-3 py-2 flex items-center gap-3">
+    <a href="#top" class="hd text-xl sm:text-2xl font-bold leading-none shrink-0">SUPPLEMENT <span class="text-[#38BDF8]">BAKU</span><span class="block text-[10px] font-normal tracking-widest text-[#CBD5E1]">IronMaxx® DİSTRİBYUTOR</span></a>
+    <nav class="hidden lg:flex gap-5 ml-6 text-sm">
+      <a href="#maqsed" class="hover:text-white">Məqsəd</a><a href="#mehsullar" class="hover:text-white">Məhsullar</a><a href="#niye" class="hover:text-white">Niyə biz?</a><a href="#faq" class="hover:text-white">FAQ</a><a href="#elaqe" class="hover:text-white">Əlaqə</a>
+    </nav>
+    <input id="search" type="search" placeholder="Məhsul və ya brend axtar..." class="ml-auto min-w-0 flex-1 max-w-sm" aria-label="Axtarış">
+    <button id="menuBtn" class="lg:hidden btn2 px-3" aria-label="Menyu">☰</button>
+    <button id="cartBtn" class="btn px-3 relative" aria-label="Səbət">🛒<span id="cartCount" class="absolute -top-2 -right-2 bg-[#38BDF8] text-[#080D18] text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center">0</span></button>
+  </div>
+  <nav id="mobNav" class="hidden lg:hidden border-t border-[#26364D] bg-[#101827] px-3 py-2 grid grid-cols-2 gap-2 text-sm">
+    <a class="btn2" href="#maqsed">Məqsəd</a><a class="btn2" href="#mehsullar">Məhsullar</a><a class="btn2" href="#niye">Niyə biz?</a><a class="btn2" href="#elaqe">Əlaqə</a>
+  </nav>
+</header>
+
+<main id="top">
+<!-- HERO -->
+<section class="hero">
+  <div class="max-w-7xl mx-auto px-4 py-14 sm:py-24">
+    <p class="text-[#38BDF8] font-semibold tracking-widest text-sm mb-3">IRONMAXX® • GERMAN FORGE®</p>
+    <h1 class="text-4xl sm:text-6xl lg:text-7xl font-bold max-w-3xl leading-tight">İDMANINDA GÜCÜ HİSS ET!</h1>
+    <p class="mt-4 text-base sm:text-lg max-w-xl">Orijinal IronMaxx və German Forge məhsulları ilə fitness hədəflərinə doğru irəlilə.</p>
+    <ul class="mt-6 flex flex-wrap gap-2 text-sm text-white">
+      <li class="chip">✔ Orijinal məhsullar</li><li class="chip">✔ Alman keyfiyyəti</li><li class="chip">✔ Bakı və bölgələrə çatdırılma</li>
+    </ul>
+    <div class="mt-8 flex flex-col sm:flex-row gap-3">
+      <a href="#mehsullar" class="btn">Məhsullara Bax</a>
+      <a href="https://wa.me/994103910901" target="_blank" rel="noopener" class="btn wa">WhatsApp ilə Əlaqə</a>
+    </div>
+  </div>
+</section>
+
+<!-- GOALS -->
+<section id="maqsed" class="max-w-7xl mx-auto px-4 py-12">
+  <h2 class="text-3xl sm:text-4xl font-bold mb-6">MƏQSƏDİNƏ GÖRƏ SEÇ</h2>
+  <div id="goalCards" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4"></div>
+</section>
+
+<!-- CATALOG -->
+<section id="mehsullar" class="bg-[#101827] border-y border-[#26364D]">
+  <div class="max-w-7xl mx-auto px-4 py-12">
+    <h2 class="text-3xl sm:text-4xl font-bold mb-5">Məhsullarımız</h2>
+    <div class="space-y-3 mb-5">
+      <div><p class="text-xs uppercase tracking-wider mb-2">Kateqoriya</p><div id="catChips" class="flex flex-wrap gap-2"></div></div>
+      <div><p class="text-xs uppercase tracking-wider mb-2">Məqsəd</p><div id="goalChips" class="flex flex-wrap gap-2"></div></div>
+      <div class="flex items-center justify-between gap-3 flex-wrap">
+        <p class="text-sm"><b id="count" class="text-white"></b> məhsul tapıldı</p>
+        <button id="clearBtn" class="btn2 text-sm">Filtrləri təmizlə</button>
+      </div>
+    </div>
+    <div id="grid" class="grid grid-cols-1 min-[480px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></div>
+    <p id="empty" class="hidden text-center py-12">Axtarışa uyğun məhsul tapılmadı.</p>
+  </div>
+</section>
+
+<!-- WHY -->
+<section id="niye" class="max-w-7xl mx-auto px-4 py-12">
+  <h2 class="text-3xl sm:text-4xl font-bold mb-6">NİYƏ SUPPLEMENT BAKU?</h2>
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    <div class="card p-5"><div class="text-3xl mb-2">🛡️</div><h3 class="text-xl">Orijinal Məhsullar</h3><p class="text-sm mt-1">IronMaxx® və German Forge® məhsulları.</p></div>
+    <div class="card p-5"><div class="text-3xl mb-2">🇩🇪</div><h3 class="text-xl">Alman Keyfiyyəti</h3><p class="text-sm mt-1">Almaniya istehsalı sport qidalanması.</p></div>
+    <div class="card p-5"><div class="text-3xl mb-2">💬</div><h3 class="text-xl">Sürətli Əlaqə</h3><p class="text-sm mt-1">Zəng və ya WhatsApp ilə hər gün 10:00–21:00.</p></div>
+    <div class="card p-5"><div class="text-3xl mb-2">🚚</div><h3 class="text-xl">Bakı və Bölgələrə Çatdırılma</h3><p class="text-sm mt-1">Çatdırılma şərtləri WhatsApp ilə dəqiqləşdirilir.</p></div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="bg-[#101827] border-y border-[#26364D]">
+  <div class="max-w-3xl mx-auto px-4 py-12">
+    <h2 class="text-3xl sm:text-4xl font-bold mb-6">Tez-tez verilən suallar</h2>
+    <div id="faqList" class="space-y-3"></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="elaqe" class="max-w-7xl mx-auto px-4 py-12 grid lg:grid-cols-2 gap-6">
+  <div class="card p-6 hover:transform-none">
+    <h2 class="text-3xl font-bold mb-4">Supplement Baku</h2>
+    <p class="mb-2">📍 Bakı şəhəri, Gənclik metrosunun 5-ci çıxışının yaxınlığı.</p>
+    <p class="mb-2">📞 <a href="tel:+994103910901" class="text-[#38BDF8]">010-391-09-01</a></p>
+    <p class="mb-5">🕙 Hər gün, 10:00–21:00.</p>
+    <div class="flex flex-col sm:flex-row gap-3">
+      <a href="tel:+994103910901" class="btn">Zəng et</a>
+      <a href="https://wa.me/994103910901" target="_blank" rel="noopener" class="btn wa">WhatsApp ilə əlaqə</a>
+      <a href="https://www.google.com/maps/search/?api=1&query=G%C9%99nclik+metrosu+Bak%C4%B1" target="_blank" rel="noopener" class="btn2">Xəritədə bax</a>
+    </div>
+  </div>
+  <form id="coopForm" class="card p-6 hover:transform-none space-y-3" novalidate>
+    <h2 class="text-2xl font-bold">Zal və məşqçilər üçün əməkdaşlıq</h2>
+    <div><input id="cName" placeholder="Ad və soyad" aria-label="Ad və soyad"><p class="err text-xs text-[#38BDF8] mt-1"></p></div>
+    <div><input id="cPhone" type="tel" placeholder="Telefon nömrəsi" aria-label="Telefon"><p class="err text-xs text-[#38BDF8] mt-1"></p></div>
+    <div><select id="cType" aria-label="Əməkdaşlıq növü"><option value="">Əməkdaşlıq növü seçin</option><option>Fitness zalı</option><option>Fərdi məşqçi</option><option>Topdan satış</option><option>Digər</option></select><p class="err text-xs text-[#38BDF8] mt-1"></p></div>
+    <div><textarea id="cMsg" rows="3" placeholder="Mesaj" aria-label="Mesaj"></textarea><p class="err text-xs text-[#38BDF8] mt-1"></p></div>
+    <button class="btn wa w-full" type="submit">WhatsApp ilə göndər</button>
+    <p class="text-xs">Form məlumatları serverə göndərilmir; WhatsApp mesajı hazırlanır.</p>
+  </form>
+</section>
+</main>
+
+<footer class="bg-[#101827] border-t border-[#26364D]">
+  <div class="max-w-7xl mx-auto px-4 pt-10 pb-24 grid sm:grid-cols-3 gap-6 text-sm">
+    <div><p class="hd text-xl font-bold">SUPPLEMENT <span class="text-[#38BDF8]">BAKU</span></p><p class="mt-2">Bakıda IronMaxx® və German Forge® sport qidalanması məhsulları.</p></div>
+    <div class="flex flex-col gap-1"><a href="#maqsed">Məqsəd</a><a href="#mehsullar">Məhsullar</a><a href="#niye">Niyə biz?</a><a href="#faq">FAQ</a><a href="#elaqe">Əlaqə</a></div>
+    <div class="space-y-1"><p>📍 Gənclik metrosu, 5-ci çıxış</p><p>📞 <a href="tel:+994103910901">010-391-09-01</a></p><p>🕙 Hər gün, 10:00–21:00</p><p><a class="inline-flex items-center rounded-lg px-3 py-1 font-semibold wa" href="https://wa.me/994103910901" target="_blank" rel="noopener">WhatsApp</a> • <a class="text-[#38BDF8]" href="https://www.ironmaxx.az" target="_blank" rel="noopener">www.ironmaxx.az</a></p></div>
+  </div>
+</footer>
+
+<!-- PRODUCT MODAL -->
+<div id="modal" class="modal" role="dialog" aria-modal="true"><div class="card hover:transform-none w-full max-w-3xl max-h-[92vh] overflow-y-auto p-4 sm:p-6 relative" id="modalBox"></div></div>
+
+<!-- CART DRAWER -->
+<div id="overlay" class="modal" style="z-index:65"></div>
+<aside id="drawer" class="drawer" aria-label="Səbət">
+  <div class="p-4 border-b border-[#26364D] flex items-center justify-between"><h2 class="text-2xl font-bold">Səbət</h2><button id="closeCart" class="btn2 px-3" aria-label="Bağla">✕</button></div>
+  <div id="cartItems" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
+  <div id="cartFoot" class="p-4 border-t border-[#26364D] space-y-3">
+    <div class="grid grid-cols-2 gap-2 text-sm">
+      <label class="chip cursor-pointer"><input type="radio" name="delivery" value="Mağazadan götürmə (Gənclik)" checked class="!w-auto !min-h-0 mr-1"> Mağazadan götürmə (Gənclik)</label>
+      <label class="chip cursor-pointer"><input type="radio" name="delivery" value="Çatdırılma" class="!w-auto !min-h-0 mr-1"> Çatdırılma</label>
+    </div>
+    <p id="delNote" class="text-xs"></p>
+    <div class="flex justify-between text-sm"><span>Məhsul sayı</span><b id="sumQty" class="text-white"></b></div>
+    <div class="flex justify-between text-sm"><span>Aralıq cəm</span><b id="sumSub" class="text-white"></b></div>
+    <div class="flex justify-between text-lg"><span class="hd">Yekun</span><b id="sumTotal" class="text-white"></b></div>
+    <button id="checkoutBtn" class="btn wa w-full">WhatsApp ilə Sifariş Et</button>
+  </div>
+</aside>
+<a href="https://wa.me/994103910901" target="_blank" rel="noopener" aria-label="WhatsApp ilə əlaqə" class="wa-float fixed bottom-5 right-5 z-40">
+  <svg width="30" height="30" viewBox="0 0 32 32" fill="#fff" aria-hidden="true"><path d="M16.04 3C8.84 3 3 8.8 3 15.95c0 2.28.6 4.5 1.74 6.46L3 29l6.77-1.7a13.1 13.1 0 0 0 6.27 1.6C23.2 28.9 29 23.1 29 15.95 29 8.8 23.2 3 16.04 3zm0 23.7c-1.96 0-3.87-.53-5.54-1.52l-.4-.24-4.02 1.01 1.07-3.9-.26-.4a10.6 10.6 0 0 1-1.65-5.7c0-5.9 4.84-10.7 10.8-10.7 5.95 0 10.8 4.8 10.8 10.7 0 5.9-4.85 10.75-10.8 10.75zm5.9-8c-.32-.16-1.9-.94-2.2-1.04-.3-.1-.5-.16-.72.16-.22.32-.84 1.04-1.03 1.26-.19.2-.38.24-.7.08-.32-.16-1.36-.5-2.58-1.6-.95-.85-1.6-1.9-1.78-2.22-.19-.32-.02-.5.14-.66.15-.14.32-.38.48-.57.16-.19.22-.32.32-.54.1-.21.05-.4-.03-.56-.08-.16-.72-1.73-.99-2.37-.26-.62-.52-.54-.72-.55h-.62c-.21 0-.56.08-.85.4-.3.32-1.12 1.1-1.12 2.68s1.15 3.1 1.31 3.32c.16.21 2.26 3.45 5.48 4.84.77.33 1.37.53 1.83.68.77.24 1.47.2 2.02.12.62-.09 1.9-.78 2.17-1.53.27-.75.27-1.4.19-1.53-.08-.13-.3-.21-.62-.37z"/></svg>
+</a>
+<div id="toast" class="toast"></div>
+
+<script>
+/* ===== MƏHSUL SİYAHISI (şəkil yollarını buradan dəyişin) ===== */
+const WA = "https://wa.me/994103910901";
+const PRODUCTS = [
+ {id:1,name:"Creatine Flavoured Zero",brand:"IronMaxx",size:"250g (4000mg / 0.55lb)",price:55,cat:"Kreatin",goals:["Güc və Enerji"],img:"images/creatine-zero.png",desc:"Əzələ gücünü artırmağa, fiziki performansı yaxşılaşdırmağa, enerji və bərpa proseslərini dəstəkləməyə kömək edən kreatin məhsulu."},
+ {id:2,name:"100% BCAAs + Glutamine Zero",brand:"IronMaxx",size:"500g (7000mg / 2:1:1 + Vitamin B6)",price:78,cat:"Amino Turşular",goals:["Vitamin və Bərpa"],img:"images/bcaa-glutamine.png",desc:"Məşq zamanı və sonrasında əzələ bərpasını dəstəkləmək üçün BCAA, glutamin və Vitamin B6 formulası."},
+ {id:3,name:"Carnitine Pro Liquid",brand:"IronMaxx",size:"1000ml (1500mg + Vitamin B6, 33 porsiya)",price:75,cat:"Yağ Yandırıcı",goals:["Yağ Yandırma"],img:"images/carnitine-pro.png",desc:"Maye L-Carnitine və Vitamin B6 tərkibli, fitness məqsədləri üçün nəzərdə tutulmuş praktik formula."},
+ {id:4,name:"Amino Professional Tablets",brand:"German Forge",size:"500 tablet (31% protein/amino turşuları)",price:70,cat:"Amino Turşular",goals:["Əzələ Kütləsi"],img:"images/amino-professional.png",desc:"Almaniya istehsalı tablet formatında protein və amin turşusu dəstəyi."},
+ {id:5,name:"Gainer Professional",brand:"German Forge",size:"2000g (Şokolad / Vanil aromalı)",price:85,old:95,cat:"Gainer",goals:["Əzələ Kütləsi"],img:"images/gainer-professional.png",desc:"Uzun zəncirli karbohidratlarla çəki və kalori artımı məqsədləri üçün nəzərdə tutulmuş yüksək həcmli gainer."},
+ {id:6,name:"Mineral Komplex",brand:"IronMaxx",size:"130 capsules",price:50,cat:"Vitamin və Minerallar",goals:["Vitamin və Bərpa"],img:"images/mineral-komplex.png",desc:"İmmunitet, enerji metabolizmi, sinir sistemi, sümük-əzələ sağlamlığı və elektrolit balansını dəstəkləyən mineral kompleksi."},
+ {id:7,name:"Fitness Paket IronMaxx",brand:"IronMaxx",size:"Protein (750g / 30 pors) + Creatine Powder (250g / 60 pors)",price:129,old:150,cat:"Paketlər",goals:["Əzələ Kütləsi","Güc və Enerji"],img:"images/fitness-paket.png",desc:"Əzələ quruluşu, güc və bərpa üçün nəzərdə tutulmuş sərfəli kombo paket. Bakı və bölgələrə çatdırılma imkanı."}
+];
+const CATS = ["Kreatin","Amino Turşular","Yağ Yandırıcı","Gainer","Vitamin və Minerallar","Paketlər"];
+const GOALS = [
+ {n:"Əzələ Kütləsi",i:"💪",d:"Kütlə və çəki artımı üçün seçimlər."},
+ {n:"Güc və Enerji",i:"⚡",d:"Güc, performans və enerji dəstəyi."},
+ {n:"Yağ Yandırma",i:"🔥",d:"Arıqlama və forma hədəfləri üçün."},
+ {n:"Vitamin və Bərpa",i:"🧬",d:"Məşqdən sonra bərpa və mineral dəstəyi."}];
+const FAQ = [
+ ["Məhsullar orijinaldır?","Bəli, Supplement Baku IronMaxx® və German Forge® məhsullarını təqdim edir. Əlavə məlumat üçün mağaza ilə əlaqə saxlaya bilərsiniz."],
+ ["Çatdırılma mümkündür?","Bəli, Bakı və bölgələrə çatdırılma mümkündür. Çatdırılma haqqı WhatsApp ilə təsdiqlənir."],
+ ["Sifarişi necə edə bilərəm?","Məhsulları səbətə əlavə edin, çatdırılma üsulunu seçin və «WhatsApp ilə Sifariş Et» düyməsini basın. Sifariş mesajı avtomatik hazırlanacaq."],
+ ["Mağazadan məhsulu götürmək mümkündür?","Bəli. Mağaza Gənclik metrosunun 5-ci çıxışı yaxınlığında yerləşir və hər gün 10:00–21:00 açıqdır."],
+ ["Hansı ödəniş üsulları mövcuddur?","Ödəniş üsulları barədə məlumatı mağaza ilə (010-391-09-01 və ya WhatsApp) dəqiqləşdirə bilərsiniz."]];
+
+const $ = s => document.querySelector(s);
+const fmt = n => n + " AZN";
+const state = {q:"",cat:"",goal:""};
+let cart = {};
+try { cart = JSON.parse(localStorage.getItem("sbCart")) || {}; } catch(e){ cart = {}; }
+const saveCart = () => { try { localStorage.setItem("sbCart", JSON.stringify(cart)); } catch(e){} };
+const byId = id => PRODUCTS.find(p => p.id === id);
+
+/* ===== TOAST ===== */
+let tt;
+function toast(msg){ const t=$("#toast"); t.textContent=msg; t.style.display="block"; clearTimeout(tt); tt=setTimeout(()=>t.style.display="none",2200); }
+
+/* ===== FİLTR VƏ AXTARIŞ ===== */
+function filteredProducts(){
+  const q = state.q.trim().toLowerCase();
+  return PRODUCTS.filter(p =>
+    (!state.cat || p.cat === state.cat) &&
+    (!state.goal || p.goals.includes(state.goal)) &&
+    (!q || (p.name+" "+p.brand).toLowerCase().includes(q)));
+}
+function renderChips(){
+  const mk = (list,key,all) => [["",all],...list.map(x=>[x,x])].map(([v,l]) =>
+    `<button class="chip ${state[key]===v?"on":""}" data-k="${key}" data-v="${v}">${l}</button>`).join("");
+  $("#catChips").innerHTML = mk(CATS,"cat","Hamısı");
+  $("#goalChips").innerHTML = mk(GOALS.map(g=>g.n),"goal","Hamısı");
+}
+/* ===== MƏHSUL KARTLARI ===== */
+function priceHtml(p){ return `<span class="text-xl font-bold text-white hd">${fmt(p.price)}</span>${p.old?` <span class="text-sm line-through opacity-60">${fmt(p.old)}</span>`:""}`; }
+function imgHtml(p){ return `<img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="ph">${p.name}<br>(şəkil: ${p.img})</div>`; }
+function renderProducts(){
+  const list = filteredProducts();
+  $("#count").textContent = list.length;
+  $("#empty").classList.toggle("hidden", list.length>0);
+  $("#grid").innerHTML = list.map(p => `
+   <article class="card p-3 flex flex-col">
+     <div class="imgbox" data-detail="${p.id}">${imgHtml(p)}</div>
+     <div class="pt-3 flex flex-col flex-1">
+       <span class="text-xs font-semibold text-[#38BDF8] uppercase tracking-wide">${p.brand}</span>
+       <h3 class="text-lg leading-snug mt-0.5">${p.name}</h3>
+       <p class="text-xs mt-1 opacity-80">${p.size}</p>
+       <p class="text-sm mt-2 line-clamp-3 flex-1">${p.desc}</p>
+       <div class="mt-3">${priceHtml(p)}</div>
+       <div class="grid grid-cols-2 gap-2 mt-3">
+         <button class="btn text-sm !px-2" data-add="${p.id}">Səbətə at</button>
+         <button class="btn2 text-sm !px-2" data-detail="${p.id}">Ətraflı</button>
+       </div>
+     </div>
+   </article>`).join("");
+}
+function renderGoalCards(){
+  $("#goalCards").innerHTML = GOALS.map(g => `
+   <button class="card p-4 sm:p-6 text-left" data-goal="${g.n}">
+     <div class="text-3xl sm:text-4xl mb-2">${g.i}</div><h3 class="text-lg sm:text-xl">${g.n}</h3><p class="text-xs sm:text-sm mt-1">${g.d}</p>
+   </button>`).join("");
+}
+
+/* ===== MODAL ===== */
+let modalQty = 1;
+function openModal(id){
+  const p = byId(id); modalQty = 1;
+  $("#modalBox").innerHTML = `
+   <button class="btn2 !px-3 absolute top-3 right-3 z-10 bg-[#101827]" data-close aria-label="Bağla">✕</button>
+   <div class="grid sm:grid-cols-2 gap-5">
+     <div class="imgbox !h-64 sm:!h-80">${imgHtml(p)}</div>
+     <div>
+       <span class="text-xs font-semibold text-[#38BDF8] uppercase">${p.brand}</span>
+       <h2 class="text-2xl sm:text-3xl font-bold pr-12">${p.name}</h2>
+       <div class="mt-2">${priceHtml(p)}</div>
+       <p class="text-sm mt-2"><b class="text-white">Ölçü:</b> ${p.size}</p>
+       <p class="text-sm mt-1"><b class="text-white">Kateqoriya:</b> ${p.cat} • ${p.goals.join(", ")}</p>
+       <h3 class="text-lg mt-4">Təsvir</h3><p class="text-sm">${p.desc}</p>
+       <div class="mt-4 p-3 rounded-lg bg-[#101827] border border-[#26364D] text-xs">
+         Yuxarıdakı məlumat mağaza tərəfindən təqdim olunub. Tərkib siyahısı və istifadə qaydası bu səhifədə verilmir — rəsmi istehsalçı məlumatı üçün məhsulun qablaşdırmasına baxın və ya mağaza ilə əlaqə saxlayın.
+       </div>
+       <div class="flex items-center gap-3 mt-4">
+         <div class="flex items-center border border-[#26364D] rounded-lg">
+           <button class="px-4 py-2 text-xl" data-mq="-1" aria-label="Azalt">−</button><b id="mq" class="w-8 text-center text-white">1</b><button class="px-4 py-2 text-xl" data-mq="1" aria-label="Artır">+</button>
+         </div>
+         <button class="btn flex-1" data-addm="${p.id}">Səbətə at</button>
+       </div>
+     </div>
+   </div>`;
+  $("#modal").classList.add("open");
+}
+const closeModal = () => $("#modal").classList.remove("open");
+
+/* ===== SƏBƏT ===== */
+const cartEntries = () => Object.entries(cart).map(([id,q]) => ({p:byId(+id),q})).filter(e => e.p);
+const cartQty = () => cartEntries().reduce((s,e)=>s+e.q,0);
+const cartTotal = () => cartEntries().reduce((s,e)=>s+e.p.price*e.q,0);
+function addToCart(id,n=1){ cart[id]=(cart[id]||0)+n; saveCart(); renderCart(); toast(byId(id).name+" səbətə əlavə olundu"); }
+function changeQty(id,d){ cart[id]=(cart[id]||0)+d; if(cart[id]<=0) delete cart[id]; saveCart(); renderCart(); }
+function removeItem(id){ delete cart[id]; saveCart(); renderCart(); }
+const delivery = () => document.querySelector('input[name="delivery"]:checked').value;
+function renderCart(){
+  const items = cartEntries();
+  $("#cartCount").textContent = cartQty();
+  $("#cartItems").innerHTML = items.length ? items.map(({p,q}) => `
+    <div class="card p-3 flex gap-3 hover:transform-none">
+      <div class="w-16 h-16 bg-[#101827] rounded-lg flex items-center justify-center shrink-0 overflow-hidden"><img src="${p.img}" alt="" class="max-w-full max-h-full object-contain" onerror="this.style.display='none'"></div>
+      <div class="flex-1 min-w-0">
+        <p class="text-white text-sm font-semibold leading-tight">${p.name}</p>
+        <p class="text-xs">${fmt(p.price)} × ${q} = <b class="text-white">${fmt(p.price*q)}</b></p>
+        <div class="flex items-center gap-2 mt-2">
+          <button class="chip !min-h-[34px] !px-3" data-dec="${p.id}" aria-label="Azalt">−</button><b class="text-white">${q}</b><button class="chip !min-h-[34px] !px-3" data-inc="${p.id}" aria-label="Artır">+</button>
+          <button class="ml-auto text-xs text-[#38BDF8] underline" data-rm="${p.id}">Sil</button>
+        </div>
+      </div>
+    </div>`).join("")
+   : `<div class="text-center py-16"><div class="text-5xl mb-3">🛒</div><p class="text-white hd text-xl">Səbətiniz boşdur</p><p class="text-sm mt-1">Məhsulları səbətə əlavə edin.</p><button class="btn mt-4" id="goShop">Məhsullara bax</button></div>`;
+  $("#cartFoot").style.display = items.length ? "" : "none";
+  $("#sumQty").textContent = cartQty();
+  $("#sumSub").textContent = fmt(cartTotal());
+  $("#sumTotal").textContent = fmt(cartTotal());
+  $("#delNote").textContent = delivery()==="Çatdırılma" ? "Çatdırılma haqqı WhatsApp ilə təsdiqlənəcək." : "Mağazadan götürmə: Gənclik metrosu, 5-ci çıxış.";
+}
+const openCart = o => { $("#drawer").classList.toggle("open",o); $("#overlay").classList.toggle("open",o); };
+
+/* ===== WHATSAPP SİFARİŞ ===== */
+function checkout(){
+  const items = cartEntries();
+  if(!items.length){ toast("Səbət boşdur. Əvvəlcə məhsul əlavə edin."); return; }
+  const lines = items.map(({p,q},i)=>`${i+1}. ${p.name} (${p.brand}) — ${q} əd. × ${fmt(p.price)} = ${fmt(p.price*q)}`);
+  const msg = `Salam! Supplement Baku saytından sifariş vermək istəyirəm:\n\n${lines.join("\n")}\n\nÜmumi məbləğ: ${fmt(cartTotal())}\nÇatdırılma üsulu: ${delivery()}`
+    + (delivery()==="Çatdırılma" ? "\nÇatdırılma haqqını dəqiqləşdirməyinizi xahiş edirəm." : "");
+  window.open(WA+"?text="+encodeURIComponent(msg),"_blank","noopener");
+}
+
+/* ===== MAĞAZA STATUSU (Asia/Baku) ===== */
+function updateStatus(){
+  const h = +new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Baku",hour:"2-digit",hourCycle:"h23"}).format(new Date());
+  const open = h>=10 && h<21;
+  $("#status").innerHTML = `<span class="inline-block w-2.5 h-2.5 rounded-full mr-1 align-middle" style="background:${open?"#22c55e":"#94a3b8"}"></span>${open?"İndi Açıqdır":"Hazırda Bağlıdır"}`;
+}
+
+/* ===== ƏMƏKDAŞLIQ FORMU ===== */
+function submitCoop(e){
+  e.preventDefault();
+  const f = {name:$("#cName"),phone:$("#cPhone"),type:$("#cType"),msg:$("#cMsg")};
+  const errs = {name:"Ad və soyadı daxil edin.",phone:"Düzgün telefon nömrəsi daxil edin.",type:"Əməkdaşlıq növünü seçin.",msg:"Mesaj yazın."};
+  const ok = {name:f.name.value.trim().length>=3, phone:/^[+\d\s\-()]{7,}$/.test(f.phone.value.trim()), type:!!f.type.value, msg:f.msg.value.trim().length>=5};
+  let valid = true;
+  Object.keys(f).forEach(k => { f[k].parentElement.querySelector(".err").textContent = ok[k]?"":errs[k]; if(!ok[k]) valid=false; });
+  if(!valid) return;
+  const msg = `Salam! Əməkdaşlıq sorğusu:\nAd və soyad: ${f.name.value.trim()}\nTelefon: ${f.phone.value.trim()}\nƏməkdaşlıq növü: ${f.type.value}\nMesaj: ${f.msg.value.trim()}`;
+  window.open(WA+"?text="+encodeURIComponent(msg),"_blank","noopener");
+}
+
+/* ===== HADİSƏLƏR ===== */
+function setFilter(k,v){ state[k]=v; renderChips(); renderProducts(); }
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-k],[data-goal],[data-add],[data-detail],[data-close],[data-mq],[data-addm],[data-inc],[data-dec],[data-rm],#goShop,.faq-q");
+  if(e.target.id==="modal") return closeModal();
+  if(!t) return;
+  if(t.dataset.k!==undefined) setFilter(t.dataset.k,t.dataset.v);
+  else if(t.dataset.goal){ setFilter("goal",t.dataset.goal); $("#mehsullar").scrollIntoView(); }
+  else if(t.dataset.add) addToCart(+t.dataset.add);
+  else if(t.dataset.detail) openModal(+t.dataset.detail);
+  else if(t.dataset.close!==undefined) closeModal();
+  else if(t.dataset.mq){ modalQty=Math.max(1,modalQty+ +t.dataset.mq); $("#mq").textContent=modalQty; }
+  else if(t.dataset.addm){ addToCart(+t.dataset.addm,modalQty); closeModal(); }
+  else if(t.dataset.inc) changeQty(+t.dataset.inc,1);
+  else if(t.dataset.dec) changeQty(+t.dataset.dec,-1);
+  else if(t.dataset.rm) removeItem(+t.dataset.rm);
+  else if(t.id==="goShop"){ openCart(false); $("#mehsullar").scrollIntoView(); }
+  else if(t.classList.contains("faq-q")) t.parentElement.classList.toggle("open");
+});
+$("#search").addEventListener("input", e => { state.q=e.target.value; renderProducts(); if(state.q) $("#mehsullar").scrollIntoView(); });
+$("#clearBtn").addEventListener("click", () => { state.q=state.cat=state.goal=""; $("#search").value=""; renderChips(); renderProducts(); });
+$("#cartBtn").addEventListener("click",()=>openCart(true));
+$("#closeCart").addEventListener("click",()=>openCart(false));
+$("#overlay").addEventListener("click",()=>openCart(false));
+$("#checkoutBtn").addEventListener("click",checkout);
+document.querySelectorAll('input[name="delivery"]').forEach(r=>r.addEventListener("change",renderCart));
+$("#coopForm").addEventListener("submit",submitCoop);
+$("#menuBtn").addEventListener("click",()=>$("#mobNav").classList.toggle("hidden"));
+$("#mobNav").addEventListener("click",()=>$("#mobNav").classList.add("hidden"));
+document.addEventListener("keydown",e=>{ if(e.key==="Escape"){ closeModal(); openCart(false);} });
+
+/* ===== BAŞLATMA ===== */
+$("#faqList").innerHTML = FAQ.map(([q,a])=>`<div class="faq card !transform-none p-4"><button class="faq-q w-full flex justify-between items-center text-left text-white font-semibold min-h-[44px]">${q}<span class="ar transition">▾</span></button><p class="text-sm mt-2">${a}</p></div>`).join("");
+renderGoalCards(); renderChips(); renderProducts(); renderCart(); updateStatus(); setInterval(updateStatus,30000);
+</script>
+</body>
+</html>
